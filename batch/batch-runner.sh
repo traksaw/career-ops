@@ -384,6 +384,12 @@ next_report_num_unlocked() {
       local basename
       basename=$(basename "$f")
       local num="${basename%%-*}"
+      # Skip filenames whose prefix isn't a plain digit string (e.g. a stray
+      # non-report file like "pattern-analysis-....md") -- 10#$num is a fatal
+      # arithmetic error on anything non-numeric and previously aborted this
+      # whole function, silently handing out an empty report number to every
+      # caller for the rest of the run (#collision root cause, 2026-07-22).
+      [[ "$num" =~ ^[0-9]+$ ]] || continue
       num=$((10#$num)) # Remove leading zeros for arithmetic
       if (( num > max_num )); then
         max_num=$num
@@ -393,7 +399,8 @@ next_report_num_unlocked() {
   # Also check state file for assigned report numbers
   if [[ -f "$STATE_FILE" ]]; then
     while IFS=$'\t' read -r _ _ _ _ _ rnum _ _ _; do
-      [[ "$rnum" == "report_num" || "$rnum" == "-" || -z "$rnum" ]] && continue
+      [[ "$rnum" == "report_num" || -z "$rnum" ]] && continue
+      [[ "$rnum" =~ ^[0-9]+$ ]] || continue
       local n=$((10#$rnum))
       if (( n > max_num )); then
         max_num=$n
