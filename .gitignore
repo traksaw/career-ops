@@ -24,13 +24,17 @@ data/offers/*
 data/upskill/
 reports/*.md
 !reports/.gitkeep
+reports/patterns/*.md
+!reports/patterns/.gitkeep
 output/*
 !output/.gitkeep
 batch/logs/*
 !batch/logs/.gitkeep
 batch/batch-state.tsv
 batch/batch-input.tsv
+batch/batch-input.tsv.bak-*
 batch/tracker-additions/**/*.tsv
+batch/tracker-additions/**/*.json
 !batch/tracker-additions/.gitkeep
 jds/*
 !jds/.gitkeep

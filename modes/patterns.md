@@ -125,7 +125,7 @@ This is the difference between *"you're losing"* (Step 1, outcomes) and *"you're
 
 ## Step 2 — Generate Report
 
-Write the report to `reports/pattern-analysis-{YYYY-MM-DD}.md`.
+Write the report to `reports/patterns/{YYYY-MM-DD}.md` (create the `reports/patterns/` directory if absent). Keep pattern-analysis reports out of `reports/`'s top level -- that directory holds only numbered evaluation reports (`{number}-{slug}-{date}.md`), and tools that scan it for the highest existing report number assume every filename there starts with a plain digit prefix.
 
 ### Report Structure
 
@@ -208,7 +208,7 @@ Example:
 > - Regional/global remote roles convert at 57-67% -- these are your sweet spot
 > - No positive outcomes below 4.2/5 -- consider this your score floor
 >
-> Full report: `reports/pattern-analysis-2026-04-08.md`
+> Full report: `reports/patterns/2026-04-08.md`
 
 ## Step 4 — Offer to Apply Recommendations
 
