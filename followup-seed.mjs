@@ -85,16 +85,7 @@ export class SeedError extends Error {
 }
 
 function todayStr() {
-  // Local calendar date, not UTC: toISOString() converts to UTC first, which
-  // rolls over to "tomorrow" for anyone west of UTC once local time passes
-  // (UTC offset) hours past midnight -- e.g. after 8pm EDT. That produced
-  // three consecutive off-by-one "set" dates in one evening session (#2216,
-  // #2179, #2223) before this fix.
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return new Date().toISOString().slice(0, 10);
 }
 
 /**

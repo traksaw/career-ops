@@ -29,13 +29,7 @@ function pass(m) { console.log(`PASS ${m}`); passed++; }
 function fail(m) { console.error(`FAIL ${m}`); failed++; }
 
 function todayStr() {
-  // Mirrors the module's local-date todayStr() (not UTC) so this test stays
-  // in sync regardless of time-of-day/timezone offset from UTC.
-  const d = new Date();
-  const year = d.getFullYear();
-  const month = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+  return new Date().toISOString().slice(0, 10);
 }
 
 // --- sandbox helpers --------------------------------------------------------
