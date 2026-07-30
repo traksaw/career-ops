@@ -97,6 +97,7 @@ reports/*-RESERVED.md
 
 # OpenRouter runner — generated data (personal, never commit)
 data/model-blacklist.json
+data/scan-cron.log
 
 # OS
 .DS_Store
@@ -121,3 +122,7 @@ plan/
 
 # Web
 .career-ops-web/logo-cache/
+# Job-search phonebook — third-party PII (recruiters, hiring managers, founders).
+# AGENTS.md documents this as gitignored; the rule was missing as of v1.23.0.
+data/contacts.tsv
+data/contacts.vcf
