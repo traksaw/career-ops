@@ -1405,3 +1405,24 @@
 2026-07-27T11:00:15-04:00	https://comcast.wd5.myworkdayjobs.com/Comcast_Careers/job/PA---Philadelphia-1800-Arch-St/Software-Development-Engineer_R440659-1	pre-screen mismatch (post-JD): hard '5+ years distributed backend' with no equivalent-experience softening + 'Advanced proficiency in Python (and/or Go, Java, C++)' — both confirmed gates
 2026-07-27T11:00:15-04:00	https://comcast.wd5.myworkdayjobs.com/Comcast_Careers/job/PA---Philadelphia-1800-Arch-St/Software-Engineer--Go---AWS--IoT-Device-Integration-_R439910	pre-screen mismatch (post-JD): hard '5+ years backend' + explicitly Go-first/Java statically-typed requirement — stack blocker is the role's core, not incidental
 2026-07-27T11:00:15-04:00	https://comcast.wd5.myworkdayjobs.com/Comcast_Careers/job/PA---Philadelphia-1800-Arch-St/Principal-AI---Automation-Engineer_R437037	pre-screen mismatch (post-JD): title is misleading — actual scope is QA/test-automation architecture for DOCSIS/PON network platforms (IXIA/ByteBlower, packet capture, Python/Go/Shell) at Principal level; not a primary archetype
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/intercom/jobs/8096347	avoid-entirely archetype: Engineering Manager (people-management track); also London
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/liveperson/jobs/7687141	geography: India-remote, outside US/allowlist
+2026-07-31T04:13:57Z	https://jobs.ashbyhq.com/DeepL/4921cca4-576c-4d90-8742-8a90bbc0a6ea	geography: London; also Data Platform Engineer, off-archetype
+2026-07-31T04:13:57Z	https://sumup.com/careers/positions/8656544002?gh_jid=8656544002	off-archetype: Platform/infra engineering, not in the 5 primary archetypes
+2026-07-31T04:13:57Z	https://apply.workable.com/huggingface/jobs/view/002470F128	stack mismatch: low-level systems/storage engineering, not TypeScript/React/Node
+2026-07-31T04:13:57Z	https://apply.workable.com/huggingface/jobs/view/F4C096B22E	stack mismatch: low-level systems/storage; also Paris, not on relocation allowlist
+2026-07-31T04:13:57Z	https://jobs.ashbyhq.com/legora/d1c6f3d2-50d5-4787-ac21-5d8df0a6ddc2	non-engineering Community Manager role; also London
+2026-07-31T04:13:57Z	https://jobs.ashbyhq.com/perplexity/2c6ae16b-d03e-4e33-9d32-362c5388e956	ML research (Model Behavior), stack mismatch; SF $165K floor unaddressed
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/togetherai/jobs/5196805007	off-archetype: Customer Insights data/analytics; SF $165K floor
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/grafanalabs/jobs/6130622004	geography: EU-only remote, not on Barcelona/Amsterdam allowlist; Go-first stack
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/grafanalabs/jobs/6130621004	geography: EU-only remote, not on Barcelona/Amsterdam allowlist; Go-first stack
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/grafanalabs/jobs/6130618004	geography: EU-only remote, not on Barcelona/Amsterdam allowlist; Go-first stack
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/grafanalabs/jobs/6130620004	geography: EU-only remote, not on Barcelona/Amsterdam allowlist; Go-first stack
+2026-07-31T04:13:57Z	https://job-boards.greenhouse.io/grafanalabs/jobs/6130623004	geography: EU-only remote, not on Barcelona/Amsterdam allowlist; Go-first stack
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/User-Interface-User-Experience-Principal---AgentExchange-UX_JR352642	design track (UX), not an engineering archetype; Principal-level bar
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/New-York---New-York/Distributed-Systems-Engineer-SMTS-LMTS_JR347084	senior/lead distributed-systems bar + Java stack; NYC $180K floor
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Bellevue/Manager---Governance--Risk-and-Compliance-Security-Automation_JR342875	avoid-entirely archetype: Manager (people-management track)
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Associate-Program-Manager---AI-Research_JR353529	avoid-entirely archetype: Program/Product Manager track
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Ireland---Dublin/Help-Agent-Manager--Industries_JR351690	avoid-entirely archetype: Manager track; also Dublin, not on allowlist
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Ireland---Dublin/AI-Builder--Emerging-Talent-Senior-Manager_JR354003	avoid-entirely archetype: Senior Manager track; also Dublin, not on allowlist
+2026-07-31T04:13:57Z	https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Seattle/Manager--Technology-Program-Management_JR349279-1	avoid-entirely archetype: Manager / Technology Program Management track

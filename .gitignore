@@ -126,3 +126,6 @@ plan/
 # AGENTS.md documents this as gitignored; the rule was missing as of v1.23.0.
 data/contacts.tsv
 data/contacts.vcf
+data/watchers/vanguard-seen.json
+data/watchers/vanguard-watch.log
+data/watchers/vanguard-cron.log
