@@ -129,3 +129,18 @@ data/contacts.vcf
 data/watchers/vanguard-seen.json
 data/watchers/vanguard-watch.log
 data/watchers/vanguard-cron.log
+
+# --- user-layer safety net (tests/user-layer-gitignored.test.mjs) ---
+# AGENTS.md declares these user-layer; a reflexive `git add .` in a PUBLIC fork
+# would otherwise stage personal data. Directory-wide, not file-by-file, so a
+# newly added data file is ignored by default rather than by remembering to list it.
+data/
+!data/.gitkeep
+!data/**/.gitkeep
+article-digest.md
+# safe-write.ts writes cv.md.bak-<ISO> and cv.md.bak10; bare *.bak misses both.
+*.bak
+*.bak-*
+*.bak[0-9]*
+# interrupted test-all.mjs runs leave a ~650MB repo copy behind
+.tmp-script-test-*/
