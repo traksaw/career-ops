@@ -692,6 +692,13 @@ export function analyzeFromContent(trackerContent, followupsContent = '') {
     },
     entries: filtered,
     cadenceConfig: CADENCE,
+    // The EFFECTIVE cadence above is defaults+profile overrides. Consumers that
+    // need to show what a value would be WITHOUT the user's override (the web
+    // settings form's placeholder) need the pure defaults too — sourcing that
+    // placeholder from cadenceConfig would render a user's own override as the
+    // default they'd be reverting to. Emitting both is what lets the web stop
+    // hand-copying DEFAULT_CADENCE (#2369).
+    cadenceDefaults: DEFAULT_CADENCE,
   };
 }
 
@@ -749,15 +756,30 @@ function printSummary(result) {
   console.log('');
 }
 
+// ── CLI flags + help ────────────────────────────────────────────────
+
+const KNOWN_FLAGS = ['--summary', '--overdue-only', '--applied-days', '--help', '-h'];
+
+const USAGE = `Usage:
+  node followup-cadence.mjs                    # full JSON analysis to stdout
+  node followup-cadence.mjs --summary          # human-readable dashboard
+  node followup-cadence.mjs --overdue-only     # only show overdue/urgent entries
+  node followup-cadence.mjs --applied-days 10  # override applied_first cadence (days)
+  node followup-cadence.mjs --help|-h          # print this usage block and exit`;
+
 // --- Run (CLI only; guarded so the module is safely importable for tests) ---
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const result = analyze();
-
-  if (summaryMode) {
-    printSummary(result);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(USAGE);
   } else {
-    console.log(JSON.stringify(result, null, 2));
-  }
+    const result = analyze();
 
-  if (result.error) process.exit(1);
+    if (summaryMode) {
+      printSummary(result);
+    } else {
+      console.log(JSON.stringify(result, null, 2));
+    }
+
+    if (result.error) process.exit(1);
+  }
 }

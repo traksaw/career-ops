@@ -133,38 +133,6 @@ function normalizeScalar(value) {
   return null;
 }
 
-// Report archetype text is freeform (LLM-written per evaluation, sometimes combined/
-// hybrid labels), so near-identical phrasings -- "DevRel / Developer Advocate" vs
-// "DevRel Engineer / Developer Advocate" -- get counted as separate buckets unless
-// canonicalized here. Order matters: narrower/rarer terms are checked before generic
-// ones, since a hybrid label like "AI Engineer + Software Engineer (Forward Deployed
-// hybrid)" should bucket under the more specific "AI Forward Deployed Engineer", not
-// the generic "Software Engineer" that happens to also appear in the string.
-const ARCHETYPE_CANON = [
-  { name: 'AI Forward Deployed Engineer', match: /forward deployed/i },
-  { name: 'AI Solutions Architect / Solutions Engineer', match: /solutions architect|solutions engineer/i },
-  { name: 'Technical AI Product Manager', match: /product manager/i },
-  { name: 'AI Platform / LLMOps Engineer', match: /llmops|ai platform|infrastructure engineer/i },
-  { name: 'Agentic Workflows / Automation', match: /agentic workflow|automation/i },
-  { name: 'DevRel Engineer / Developer Advocate', match: /devrel|developer advocate/i },
-  { name: 'Developer Experience (DX) Engineer', match: /developer experience|\bdx engineer\b/i },
-  { name: 'Staff / Founding Engineer', match: /\bstaff\b|founding engineer/i },
-  { name: 'AI Engineer', match: /\bai engineer\b/i },
-  { name: 'Software Engineer', match: /software engineer|full-stack engineer|product engineer/i },
-  // Off-archetype evaluations are usually self-labeled as such in some phrasing of
-  // "not a/no target archetype match" -- collapse that long, mostly-unique tail into
-  // one bucket rather than one-off "Unmapped: ..." rows per report.
-  { name: 'Off-Archetype / Other', match: /^none\b|not (a |an )?target archetype|outside.*target archetype|no target archetype|no candidate archetype|non-target|off[- ]archetype|no (clean )?match to.*(candidate|target)/i },
-];
-
-function normalizeArchetype(raw) {
-  if (!raw || raw === 'Unknown') return 'Unknown';
-  for (const { name, match } of ARCHETYPE_CANON) {
-    if (match.test(raw)) return name;
-  }
-  return `Unmapped: ${raw}`;
-}
-
 function parseMachineSummary(content) {
   const fenceMatch = content.match(/##\s*Machine Summary\s*\n+```(?:yaml|yml|json)?\s*\n([\s\S]*?)\n```/i);
   if (!fenceMatch) return null;
@@ -344,7 +312,7 @@ risk_summary:
     ['https://jobs.lever.co/acme/abc-def', 'lever'],
     ['https://jobs.ashbyhq.com/acme/uuid', 'ashby'],
     ['https://acme.wd1.myworkdayjobs.com/en-US/careers/job/R-1', 'workday'],
-    ['https://careers.icims.com/jobs/9/x', null],
+    ['https://careers.icims.com/jobs/9/x', 'icims'],
     ['https://jobs.dayforcehcm.com/en-US/co/CANDIDATEPORTAL/jobs/1', null],
     ['not a url', null],
     ['', null],
@@ -620,8 +588,8 @@ function classifyRemote(raw) {
 // (which needs the full posting path to build an API URL) — a tracker report's
 // URL may point at a board/careers page, not a canonical posting.
 //
-// SCOPE (intentional): only community ATS with clean, public URL fingerprints —
-// Greenhouse, Lever, Ashby, Workday. White-labeled ATS (iCIMS/UKG/Dayforce) are
+// SCOPE (intentional): only ATS with clean, public URL fingerprints — Greenhouse,
+// Lever, Ashby, Workday, iCIMS. White-labeled ATS (UKG, Dayforce, and similar) are
 // NOT detectable from the URL alone and are deferred until the community adds a
 // reliable signal (e.g. confirmation-email domain). Undetected → 'unknown'.
 const VENDOR_HOST_PATTERNS = [
@@ -629,6 +597,7 @@ const VENDOR_HOST_PATTERNS = [
   { id: 'lever',      test: (h) => h === 'jobs.lever.co' || h.endsWith('.lever.co') },
   { id: 'ashby',      test: (h) => h === 'jobs.ashbyhq.com' || h.endsWith('.ashbyhq.com') },
   { id: 'workday',    test: (h) => h.endsWith('.myworkdayjobs.com') || h.endsWith('.myworkdaysite.com') },
+  { id: 'icims',      test: (h) => h.endsWith('.icims.com') },
 ];
 
 function detectVendor(rawUrl) {
@@ -759,11 +728,9 @@ function analyze() {
   };
 
   // --- Archetype breakdown ---
-  // Grouped by canonical archetype (see normalizeArchetype) so near-duplicate freeform
-  // labels don't fragment the conversion-rate math across near-identical buckets.
   const archetypeMap = new Map();
   for (const e of enriched) {
-    const arch = normalizeArchetype(e.report?.archetype);
+    const arch = e.report?.archetype || 'Unknown';
     if (!archetypeMap.has(arch)) archetypeMap.set(arch, { total: 0, positive: 0, negative: 0, self_filtered: 0, pending: 0 });
     const entry = archetypeMap.get(arch);
     entry.total++;
@@ -872,7 +839,7 @@ function analyze() {
 
   const identifiedCount = submitted.length - (vendorMap.get('unknown')?.total || 0);
   const vendorAnalysis = {
-    scope: ['greenhouse', 'lever', 'ashby', 'workday'],
+    scope: ['greenhouse', 'lever', 'ashby', 'workday', 'icims'],
     minSampleForClaim: MIN_VENDOR_N,
     submitted: submitted.length,
     identified: identifiedCount,
