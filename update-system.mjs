@@ -392,6 +392,11 @@ const BOOTSTRAP_PATHS = [
  * having an opinion about it (#2480).
  */
 export const USER_PATHS = [
+  // Local-only utility scripts this candidate wrote. Registered as USER layer
+  // rather than SYSTEM so `update-system.mjs apply` never prunes or clobbers
+  // them — they do not exist upstream, so a SYSTEM registration would make
+  // the updater try to check them out of FETCH_HEAD and fail.
+  'mine-backlog.mjs',
   'cv.md',
   'config/profile.yml',
   'modes/_profile.md',
